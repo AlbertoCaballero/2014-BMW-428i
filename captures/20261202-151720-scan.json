@@ -1,0 +1,1819 @@
+{
+  "meta": {
+    "created": "2026-12-02T15:17:20-06:00",
+    "gateway": "169.254.99.126",
+    "command": "scan",
+    "found": [
+      1,
+      16,
+      24,
+      41,
+      48,
+      53,
+      63,
+      64,
+      86,
+      94,
+      96,
+      99,
+      103,
+      109,
+      110,
+      114,
+      120,
+      134
+    ]
+  },
+  "exchanges": [
+    {
+      "t": "2026-12-02T15:17:10-06:00",
+      "dst": "0x00",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:10-06:00",
+      "dst": 244,
+      "request": "10 01",
+      "response": "50 01 00 32 01 F4",
+      "status": "ok",
+      "src": 1
+    },
+    {
+      "t": "2026-12-02T15:17:10-06:00",
+      "dst": "0x02",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:10-06:00",
+      "dst": "0x03",
+      "request": "10 01",
+      "response": "",
+      "status": "timeout"
+    },
+    {
+      "t": "2026-12-02T15:17:10-06:00",
+      "dst": "0x04",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:10-06:00",
+      "dst": "0x05",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:11-06:00",
+      "dst": "0x06",
+      "request": "10 01",
+      "response": "",
+      "status": "timeout"
+    },
+    {
+      "t": "2026-12-02T15:17:11-06:00",
+      "dst": "0x07",
+      "request": "10 01",
+      "response": "",
+      "status": "timeout"
+    },
+    {
+      "t": "2026-12-02T15:17:11-06:00",
+      "dst": "0x08",
+      "request": "10 01",
+      "response": "",
+      "status": "timeout"
+    },
+    {
+      "t": "2026-12-02T15:17:11-06:00",
+      "dst": "0x09",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:11-06:00",
+      "dst": "0x0A",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:11-06:00",
+      "dst": "0x0B",
+      "request": "10 01",
+      "response": "",
+      "status": "timeout"
+    },
+    {
+      "t": "2026-12-02T15:17:11-06:00",
+      "dst": "0x0C",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:11-06:00",
+      "dst": "0x0D",
+      "request": "10 01",
+      "response": "",
+      "status": "timeout"
+    },
+    {
+      "t": "2026-12-02T15:17:11-06:00",
+      "dst": "0x0E",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:12-06:00",
+      "dst": "0x0F",
+      "request": "10 01",
+      "response": "",
+      "status": "timeout"
+    },
+    {
+      "t": "2026-12-02T15:17:12-06:00",
+      "dst": 244,
+      "request": "10 01",
+      "response": "50 01 00 32 01 F4",
+      "status": "ok",
+      "src": 16
+    },
+    {
+      "t": "2026-12-02T15:17:12-06:00",
+      "dst": "0x11",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:12-06:00",
+      "dst": "0x13",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:12-06:00",
+      "dst": "0x14",
+      "request": "10 01",
+      "response": "",
+      "status": "timeout"
+    },
+    {
+      "t": "2026-12-02T15:17:12-06:00",
+      "dst": "0x15",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:12-06:00",
+      "dst": "0x16",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:12-06:00",
+      "dst": "0x17",
+      "request": "10 01",
+      "response": "",
+      "status": "timeout"
+    },
+    {
+      "t": "2026-12-02T15:17:12-06:00",
+      "dst": 244,
+      "request": "10 01",
+      "response": "50 01 00 32 01 F4",
+      "status": "ok",
+      "src": 24
+    },
+    {
+      "t": "2026-12-02T15:17:12-06:00",
+      "dst": "0x19",
+      "request": "10 01",
+      "response": "",
+      "status": "timeout"
+    },
+    {
+      "t": "2026-12-02T15:17:12-06:00",
+      "dst": "0x1A",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:12-06:00",
+      "dst": "0x1B",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:12-06:00",
+      "dst": "0x1D",
+      "request": "10 01",
+      "response": "",
+      "status": "timeout"
+    },
+    {
+      "t": "2026-12-02T15:17:12-06:00",
+      "dst": "0x1E",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:12-06:00",
+      "dst": "0x1F",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:13-06:00",
+      "dst": "0x20",
+      "request": "10 01",
+      "response": "",
+      "status": "timeout"
+    },
+    {
+      "t": "2026-12-02T15:17:13-06:00",
+      "dst": "0x21",
+      "request": "10 01",
+      "response": "",
+      "status": "timeout"
+    },
+    {
+      "t": "2026-12-02T15:17:13-06:00",
+      "dst": "0x22",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:13-06:00",
+      "dst": "0x23",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:13-06:00",
+      "dst": "0x24",
+      "request": "10 01",
+      "response": "",
+      "status": "timeout"
+    },
+    {
+      "t": "2026-12-02T15:17:13-06:00",
+      "dst": "0x25",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:13-06:00",
+      "dst": "0x26",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:13-06:00",
+      "dst": "0x27",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:13-06:00",
+      "dst": "0x28",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:13-06:00",
+      "dst": 244,
+      "request": "10 01",
+      "response": "50 01 00 32 01 F4",
+      "status": "ok",
+      "src": 41
+    },
+    {
+      "t": "2026-12-02T15:17:13-06:00",
+      "dst": "0x2A",
+      "request": "10 01",
+      "response": "",
+      "status": "timeout"
+    },
+    {
+      "t": "2026-12-02T15:17:13-06:00",
+      "dst": "0x2B",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:13-06:00",
+      "dst": "0x2C",
+      "request": "10 01",
+      "response": "",
+      "status": "timeout"
+    },
+    {
+      "t": "2026-12-02T15:17:14-06:00",
+      "dst": "0x2D",
+      "request": "10 01",
+      "response": "",
+      "status": "timeout"
+    },
+    {
+      "t": "2026-12-02T15:17:14-06:00",
+      "dst": "0x2E",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:14-06:00",
+      "dst": "0x2F",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:14-06:00",
+      "dst": 244,
+      "request": "10 01",
+      "response": "50 01 00 32 01 F4",
+      "status": "ok",
+      "src": 48
+    },
+    {
+      "t": "2026-12-02T15:17:14-06:00",
+      "dst": "0x31",
+      "request": "10 01",
+      "response": "",
+      "status": "timeout"
+    },
+    {
+      "t": "2026-12-02T15:17:14-06:00",
+      "dst": "0x32",
+      "request": "10 01",
+      "response": "",
+      "status": "timeout"
+    },
+    {
+      "t": "2026-12-02T15:17:14-06:00",
+      "dst": "0x33",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:14-06:00",
+      "dst": "0x34",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:14-06:00",
+      "dst": 244,
+      "request": "10 01",
+      "response": "50 01 00 32 01 F4",
+      "status": "ok",
+      "src": 53
+    },
+    {
+      "t": "2026-12-02T15:17:14-06:00",
+      "dst": "0x36",
+      "request": "10 01",
+      "response": "",
+      "status": "timeout"
+    },
+    {
+      "t": "2026-12-02T15:17:15-06:00",
+      "dst": "0x37",
+      "request": "10 01",
+      "response": "",
+      "status": "timeout"
+    },
+    {
+      "t": "2026-12-02T15:17:15-06:00",
+      "dst": "0x38",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:15-06:00",
+      "dst": "0x39",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:15-06:00",
+      "dst": "0x3A",
+      "request": "10 01",
+      "response": "",
+      "status": "timeout"
+    },
+    {
+      "t": "2026-12-02T15:17:15-06:00",
+      "dst": "0x3B",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:15-06:00",
+      "dst": "0x3C",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:15-06:00",
+      "dst": "0x3D",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:15-06:00",
+      "dst": "0x3E",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:15-06:00",
+      "dst": 244,
+      "request": "10 01",
+      "response": "50 01 00 32 01 F4",
+      "status": "ok",
+      "src": 63
+    },
+    {
+      "t": "2026-12-02T15:17:15-06:00",
+      "dst": 244,
+      "request": "10 01",
+      "response": "50 01 00 32 01 F4",
+      "status": "ok",
+      "src": 64
+    },
+    {
+      "t": "2026-12-02T15:17:15-06:00",
+      "dst": "0x41",
+      "request": "10 01",
+      "response": "",
+      "status": "timeout"
+    },
+    {
+      "t": "2026-12-02T15:17:15-06:00",
+      "dst": "0x42",
+      "request": "10 01",
+      "response": "",
+      "status": "timeout"
+    },
+    {
+      "t": "2026-12-02T15:17:15-06:00",
+      "dst": "0x43",
+      "request": "10 01",
+      "response": "",
+      "status": "timeout"
+    },
+    {
+      "t": "2026-12-02T15:17:16-06:00",
+      "dst": "0x44",
+      "request": "10 01",
+      "response": "",
+      "status": "timeout"
+    },
+    {
+      "t": "2026-12-02T15:17:16-06:00",
+      "dst": "0x45",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:16-06:00",
+      "dst": "0x46",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:16-06:00",
+      "dst": "0x47",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:16-06:00",
+      "dst": "0x48",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:16-06:00",
+      "dst": "0x49",
+      "request": "10 01",
+      "response": "",
+      "status": "timeout"
+    },
+    {
+      "t": "2026-12-02T15:17:16-06:00",
+      "dst": "0x4A",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:16-06:00",
+      "dst": "0x4B",
+      "request": "10 01",
+      "response": "",
+      "status": "timeout"
+    },
+    {
+      "t": "2026-12-02T15:17:16-06:00",
+      "dst": "0x4C",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:16-06:00",
+      "dst": "0x4D",
+      "request": "10 01",
+      "response": "",
+      "status": "timeout"
+    },
+    {
+      "t": "2026-12-02T15:17:16-06:00",
+      "dst": "0x4E",
+      "request": "10 01",
+      "response": "",
+      "status": "timeout"
+    },
+    {
+      "t": "2026-12-02T15:17:16-06:00",
+      "dst": "0x4F",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:17-06:00",
+      "dst": "0x50",
+      "request": "10 01",
+      "response": "",
+      "status": "timeout"
+    },
+    {
+      "t": "2026-12-02T15:17:17-06:00",
+      "dst": "0x51",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:17-06:00",
+      "dst": "0x52",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:17-06:00",
+      "dst": "0x53",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:17-06:00",
+      "dst": "0x54",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:17-06:00",
+      "dst": "0x55",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:17-06:00",
+      "dst": 244,
+      "request": "10 01",
+      "response": "50 01 00 32 01 F4",
+      "status": "ok",
+      "src": 86
+    },
+    {
+      "t": "2026-12-02T15:17:17-06:00",
+      "dst": "0x57",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:17-06:00",
+      "dst": "0x58",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:17-06:00",
+      "dst": "0x59",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:17-06:00",
+      "dst": "0x5A",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:17-06:00",
+      "dst": "0x5B",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:17-06:00",
+      "dst": "0x5C",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:17-06:00",
+      "dst": "0x5D",
+      "request": "10 01",
+      "response": "",
+      "status": "timeout"
+    },
+    {
+      "t": "2026-12-02T15:17:17-06:00",
+      "dst": 244,
+      "request": "10 01",
+      "response": "50 01 00 32 01 F4",
+      "status": "ok",
+      "src": 94
+    },
+    {
+      "t": "2026-12-02T15:17:17-06:00",
+      "dst": "0x5F",
+      "request": "10 01",
+      "response": "",
+      "status": "timeout"
+    },
+    {
+      "t": "2026-12-02T15:17:17-06:00",
+      "dst": 244,
+      "request": "10 01",
+      "response": "50 01 00 5F 01 F4",
+      "status": "ok",
+      "src": 96
+    },
+    {
+      "t": "2026-12-02T15:17:17-06:00",
+      "dst": "0x61",
+      "request": "10 01",
+      "response": "",
+      "status": "timeout"
+    },
+    {
+      "t": "2026-12-02T15:17:17-06:00",
+      "dst": "0x62",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:17-06:00",
+      "dst": 244,
+      "request": "10 01",
+      "response": "50 01",
+      "status": "ok",
+      "src": 99
+    },
+    {
+      "t": "2026-12-02T15:17:17-06:00",
+      "dst": "0x64",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:17-06:00",
+      "dst": "0x65",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:17-06:00",
+      "dst": "0x66",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:17-06:00",
+      "dst": 244,
+      "request": "10 01",
+      "response": "50 01 00 32 01 F4",
+      "status": "ok",
+      "src": 103
+    },
+    {
+      "t": "2026-12-02T15:17:17-06:00",
+      "dst": "0x68",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:17-06:00",
+      "dst": "0x69",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:17-06:00",
+      "dst": "0x6A",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:17-06:00",
+      "dst": "0x6B",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:17-06:00",
+      "dst": "0x6C",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:17-06:00",
+      "dst": 244,
+      "request": "10 01",
+      "response": "50 01 00 32 01 F4",
+      "status": "ok",
+      "src": 109
+    },
+    {
+      "t": "2026-12-02T15:17:17-06:00",
+      "dst": 244,
+      "request": "10 01",
+      "response": "50 01 00 32 01 F4",
+      "status": "ok",
+      "src": 110
+    },
+    {
+      "t": "2026-12-02T15:17:17-06:00",
+      "dst": "0x6F",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:17-06:00",
+      "dst": "0x70",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0x71",
+      "request": "10 01",
+      "response": "",
+      "status": "timeout"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": 244,
+      "request": "10 01",
+      "response": "50 01 00 32 01 F4",
+      "status": "ok",
+      "src": 114
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0x73",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0x74",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0x75",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0x76",
+      "request": "10 01",
+      "response": "",
+      "status": "timeout"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0x77",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": 244,
+      "request": "10 01",
+      "response": "50 01 00 32 01 F4",
+      "status": "ok",
+      "src": 120
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0x79",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0x7A",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0x7B",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0x7C",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0x7D",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0x7E",
+      "request": "10 01",
+      "response": "",
+      "status": "timeout"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0x7F",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0x80",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0x81",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0x82",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0x83",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0x84",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0x85",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": 244,
+      "request": "10 01",
+      "response": "50 01 00 5F 01 F4",
+      "status": "ok",
+      "src": 134
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0x87",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0x88",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0x89",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0x8A",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0x8B",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0x8C",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0x8D",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0x8E",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0x8F",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0x90",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0x91",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0x92",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0x93",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0x94",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0x95",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0x96",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0x97",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0x98",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0x99",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0x9A",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0x9B",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0x9C",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0x9D",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0x9E",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0x9F",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0xA0",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0xA1",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0xA2",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0xA3",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0xA4",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0xA5",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0xA6",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0xA7",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0xA8",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0xA9",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0xAA",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0xAB",
+      "request": "10 01",
+      "response": "",
+      "status": "timeout"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0xAC",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0xAD",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0xAE",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0xAF",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0xB0",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0xB1",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0xB2",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0xB3",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0xB4",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0xB5",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0xB6",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0xB7",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0xB8",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0xB9",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0xBA",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0xBB",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0xBC",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0xBD",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0xBE",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0xBF",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0xC0",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0xC1",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0xC2",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0xC3",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0xC4",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0xC5",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0xC6",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0xC7",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0xC8",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0xC9",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0xCA",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0xCB",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0xCC",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0xCD",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0xCE",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0xCF",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0xD0",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0xD1",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0xD2",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0xD3",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0xD4",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0xD5",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0xD6",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0xD7",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0xD8",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0xD9",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0xDA",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0xDB",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0xDC",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0xDD",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0xDE",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0xDF",
+      "request": "10 01",
+      "response": "",
+      "status": "timeout"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0xE0",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0xE1",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0xE2",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0xE3",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0xE4",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0xE5",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0xE6",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0xE7",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0xE8",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0xE9",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0xEA",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:18-06:00",
+      "dst": "0xEB",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:19-06:00",
+      "dst": "0xEC",
+      "request": "10 01",
+      "response": "",
+      "status": "timeout"
+    },
+    {
+      "t": "2026-12-02T15:17:19-06:00",
+      "dst": "0xED",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:19-06:00",
+      "dst": "0xEE",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:19-06:00",
+      "dst": "0xEF",
+      "request": "10 01",
+      "response": "",
+      "status": "timeout"
+    },
+    {
+      "t": "2026-12-02T15:17:19-06:00",
+      "dst": 244,
+      "request": "10 01",
+      "response": "7F 10 11",
+      "status": "ok",
+      "src": 240
+    },
+    {
+      "t": "2026-12-02T15:17:19-06:00",
+      "dst": "0xF1",
+      "request": "10 01",
+      "response": "",
+      "status": "timeout"
+    },
+    {
+      "t": "2026-12-02T15:17:19-06:00",
+      "dst": "0xF2",
+      "request": "10 01",
+      "response": "",
+      "status": "timeout"
+    },
+    {
+      "t": "2026-12-02T15:17:19-06:00",
+      "dst": "0xF3",
+      "request": "10 01",
+      "response": "",
+      "status": "timeout"
+    },
+    {
+      "t": "2026-12-02T15:17:19-06:00",
+      "dst": "0xF5",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:19-06:00",
+      "dst": "0xF6",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:19-06:00",
+      "dst": "0xF7",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:19-06:00",
+      "dst": "0xF8",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:20-06:00",
+      "dst": "0xF9",
+      "request": "10 01",
+      "response": "",
+      "status": "timeout"
+    },
+    {
+      "t": "2026-12-02T15:17:20-06:00",
+      "dst": "0xFA",
+      "request": "10 01",
+      "response": "",
+      "status": "timeout"
+    },
+    {
+      "t": "2026-12-02T15:17:20-06:00",
+      "dst": "0xFB",
+      "request": "10 01",
+      "response": "",
+      "status": "timeout"
+    },
+    {
+      "t": "2026-12-02T15:17:20-06:00",
+      "dst": "0xFC",
+      "request": "10 01",
+      "response": "",
+      "status": "timeout"
+    },
+    {
+      "t": "2026-12-02T15:17:20-06:00",
+      "dst": "0xFD",
+      "request": "10 01",
+      "response": "",
+      "status": "timeout"
+    },
+    {
+      "t": "2026-12-02T15:17:20-06:00",
+      "dst": "0xFE",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    },
+    {
+      "t": "2026-12-02T15:17:20-06:00",
+      "dst": "0xFF",
+      "request": "10 01",
+      "response": "",
+      "status": "invalid-destination"
+    }
+  ]
+}

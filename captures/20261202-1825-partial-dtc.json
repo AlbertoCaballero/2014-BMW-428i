@@ -1,0 +1,1095 @@
+{
+  "meta": {
+    "created": "2026-12-02T18:24:53-06:00",
+    "gateway": "169.254.199.99",
+    "command": "dtc",
+    "vin": "WBA3N3109EF709302",
+    "dtcs": {
+      "0x63": [],
+      "0x60": [
+        {
+          "code": "B7F607",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "B7F608",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "B7F609",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "B7F60A",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "B7F60B",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "026000",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "B7F642",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "E11468",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "E11469",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "E1146A",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "E1146C",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "E1146D",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "E1146E",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "E12C13",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "E11477",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "E12C2A",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "E11470",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "E11472",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "E12C1E",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "E11474",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "E11475",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "E11476",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "E11498",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "E11499",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "E1149A",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "E114A0",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "E114A2",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "E12C19",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "E114AC",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "E114AE",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "E12C25",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "E114B0",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "E114B2",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "E12C26",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "E114C8",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "E114CA",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "E114A8",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "E12C22",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "E12C24",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "E114C0",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "E12C28",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "E1145F",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "B7F6B9",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "B7F6E0",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "B7F6E1",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "B7F6E3",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "B7F6E4",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "B7F6E5",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "B7F6E7",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "B7F6E9",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "B7F6EA",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "B7F6EC",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "E12C3F",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "E11401",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "E12C23",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "E114DD",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "E1149E",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "E12C20",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "E114D4",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "E114D6",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "E114D8",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "E12C2C",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "B7F6C5",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "E114E0",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "E114E1",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "E114D0",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "E114D2",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "E12C36",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "E114E2",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "E114E3",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "E11505",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "E11506",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "E11507",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "E11502",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "E11503",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "E12C4C",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "E114E4",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "E114E6",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "E114E5",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "E12C44",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "E114E8",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "E114E9",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "E114EA",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "B7F6E6",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "B7F6F0",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "E11524",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "E12C64",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "B7F70B",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "B7F70C",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "B7F70D",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "E11504",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "E12C4D",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "E114EB",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "E114EC",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "E114ED",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "E114E7",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "E12C47",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "E11516",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "E11517",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "E114DE",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "E11508",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "E12C4E",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "E11509",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "E12C4F",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "E1150A",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "E12C50",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "E1150B",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "E12C51",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "E1150C",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "E12C52",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "E1150D",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "E12C53",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "E1150E",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "E12C54",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "E114EF",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "E12C48",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "E1150F",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "E12C55",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "E11510",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "E12C56",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "E11513",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "E12C57",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "E11545",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "E12C70",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "E11518",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "E11559",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "E12C61",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        },
+        {
+          "code": "E12C60",
+          "status": "0x50",
+          "status_bits": [
+            "testNotCompletedSinceLastClear",
+            "testNotCompletedThisOperationCycle"
+          ]
+        }
+      ]
+    }
+  },
+  "exchanges": [
+    {
+      "t": "2026-12-02T18:24:53-06:00",
+      "dst": 244,
+      "request": "22 F1 90",
+      "response": "62 F1 90 57 42 41 33 4E 33 31 30 39 45 46 37 30 39 33 30 32",
+      "status": "ok",
+      "src": 99
+    },
+    {
+      "t": "2026-12-02T18:24:53-06:00",
+      "dst": 244,
+      "request": "10 03",
+      "response": "50 03 01 2B 01 F4",
+      "status": "ok",
+      "src": 99
+    },
+    {
+      "t": "2026-12-02T18:24:53-06:00",
+      "dst": 244,
+      "request": "19 02 FF",
+      "response": "59 02 4F",
+      "status": "ok",
+      "src": 99
+    },
+    {
+      "t": "2026-12-02T18:24:53-06:00",
+      "dst": 244,
+      "request": "10 01",
+      "response": "50 01",
+      "status": "ok",
+      "src": 99
+    },
+    {
+      "t": "2026-12-02T18:24:53-06:00",
+      "dst": 244,
+      "request": "10 03",
+      "response": "50 03 00 5F 01 F4",
+      "status": "ok",
+      "src": 96
+    },
+    {
+      "t": "2026-12-02T18:24:53-06:00",
+      "dst": 244,
+      "request": "19 02 FF",
+      "response": "59 02 7F B7 F6 07 50 B7 F6 08 50 B7 F6 09 50 B7 F6 0A 50 B7 F6 0B 50 02 60 00 50 B7 F6 42 50 E1 14 68 50 E1 14 69 50 E1 14 6A 50 E1 14 6C 50 E1 14 6D 50 E1 14 6E 50 E1 2C 13 50 E1 14 77 50 E1 2C 2A 50 E1 14 70 50 E1 14 72 50 E1 2C 1E 50 E1 14 74 50 E1 14 75 50 E1 14 76 50 E1 14 98 50 E1 14 99 50 E1 14 9A 50 E1 14 A0 50 E1 14 A2 50 E1 2C 19 50 E1 14 AC 50 E1 14 AE 50 E1 2C 25 50 E1 14 B0 50 E1 14 B2 50 E1 2C 26 50 E1 14 C8 50 E1 14 CA 50 E1 14 A8 50 E1 2C 22 50 E1 2C 24 50 E1 14 C0 50 E1 2C 28 50 E1 14 5F 50 B7 F6 B9 50 B7 F6 E0 50 B7 F6 E1 50 B7 F6 E3 50 B7 F6 E4 50 B7 F6 E5 50 B7 F6 E7 50 B7 F6 E9 50 B7 F6 EA 50 B7 F6 EC 50 E1 2C 3F 50 E1 14 01 50 E1 2C 23 50 E1 14 DD 50 E1 14 9E 50 E1 2C 20 50 E1 14 D4 50 E1 14 D6 50 E1 14 D8 50 E1 2C 2C 50 B7 F6 C5 50 E1 14 E0 50 E1 14 E1 50 E1 14 D0 50 E1 14 D2 50 E1 2C 36 50 E1 14 E2 50 E1 14 E3 50 E1 15 05 50 E1 15 06 50 E1 15 07 50 E1 15 02 50 E1 15 03 50 E1 2C 4C 50 E1 14 E4 50 E1 14 E6 50 E1 14 E5 50 E1 2C 44 50 E1 14 E8 50 E1 14 E9 50 E1 14 EA 50 B7 F6 E6 50 B7 F6 F0 50 E1 15 24 50 E1 2C 64 50 B7 F7 0B 50 B7 F7 0C 50 B7 F7 0D 50 E1 15 04 50 E1 2C 4D 50 E1 14 EB 50 E1 14 EC 50 E1 14 ED 50 E1 14 E7 50 E1 2C 47 50 E1 15 16 50 E1 15 17 50 E1 14 DE 50 E1 15 08 50 E1 2C 4E 50 E1 15 09 50 E1 2C 4F 50 E1 15 0A 50 E1 2C 50 50 E1 15 0B 50 E1 2C 51 50 E1 15 0C 50 E1 2C 52 50 E1 15 0D 50 E1 2C 53 50 E1 15 0E 50 E1 2C 54 50 E1 14 EF 50 E1 2C 48 50 E1 15 0F 50 E1 2C 55 50 E1 15 10 50 E1 2C 56 50 E1 15 13 50 E1 2C 57 50 E1 15 45 50 E1 2C 70 50 E1 15 18 50 E1 15 59 50 E1 2C 61 50 E1 2C 60 50",
+      "status": "ok",
+      "src": 96
+    },
+    {
+      "t": "2026-12-02T18:24:53-06:00",
+      "dst": 244,
+      "request": "10 01",
+      "response": "50 01 00 5F 01 F4",
+      "status": "ok",
+      "src": 96
+    }
+  ]
+}

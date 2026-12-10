@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2014 BMW 428i — diagnostic topology</title>
+<style>
+:root{
+  --bg:#080d16; --panel:#0f1726; --panel2:#141e30; --panel3:#18243a;
+  --border:#23324b; --text:#e8eef9; --muted:#8ea3c0; --faint:#61748f;
+  --accent:#4da3ff; --ok:#34d399; --warn:#f5a623; --bad:#ff4d5e; --unknown:#7d8ca3;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; color:var(--text);
+  background:
+    radial-gradient(1200px 650px at 8% -12%, #12263f 0%, transparent 60%),
+    radial-gradient(900px 520px at 100% 0%, #1b1330 0%, transparent 55%),
+    var(--bg);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Inter, sans-serif;
+  line-height:1.5;
+}
+.wrap{max-width:1560px; margin:0 auto; padding:28px 28px 60px}
+.hero{display:flex; justify-content:space-between; gap:24px; align-items:flex-end;
+  padding-bottom:22px; border-bottom:1px solid var(--border); flex-wrap:wrap}
+.eyebrow{margin:0 0 6px; color:var(--accent); font-size:11px; font-weight:700;
+  letter-spacing:.20em; text-transform:uppercase}
+h1{margin:0; font-size:clamp(28px,3.6vw,46px); line-height:1.08; letter-spacing:-.025em}
+h1 span{color:var(--muted); font-weight:500}
+.sub{margin:8px 0 0; color:var(--muted); font-size:14px}
+.badges{display:flex; gap:8px; flex-wrap:wrap}
+.badge{display:inline-flex; align-items:center; gap:6px; padding:6px 11px;
+  border:1px solid var(--border); border-radius:999px; font-size:10.5px;
+  letter-spacing:.10em; text-transform:uppercase; font-weight:700; color:var(--muted)}
+.badge.bad{color:var(--bad); border-color:#5a2430; background:#1e1016}
+.badge.warn{color:var(--warn); border-color:#5a4520; background:#1d1710}
+.badge.ok{color:var(--ok); border-color:#1f4f3c; background:#0f1d18}
+
+.cards{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin:24px 0}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel)); border:1px solid var(--border);
+  border-radius:14px; padding:16px 17px; position:relative; overflow:hidden}
+.card::before{content:""; position:absolute; inset:0 auto 0 0; width:4px; background:var(--accent)}
+.card.bad::before{background:var(--bad)} .card.warn::before{background:var(--warn)}
+.card.ok::before{background:var(--ok)}
+.card .k{font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:var(--faint); font-weight:700}
+.card .v{font-size:19px; font-weight:750; margin-top:5px; letter-spacing:-.01em}
+.card .d{font-size:12.5px; color:var(--muted); margin-top:4px}
+.card.bad .v{color:var(--bad)} .card.warn .v{color:var(--warn)}
+
+.panel{background:var(--panel); border:1px solid var(--border); border-radius:16px;
+  padding:18px 18px 20px; margin-bottom:22px}
+.panel-head{display:flex; justify-content:space-between; align-items:center; gap:14px;
+  flex-wrap:wrap; margin-bottom:12px}
+h2{margin:0; font-size:17px; letter-spacing:-.01em}
+h2 .n{color:var(--faint); font-weight:500; font-size:13px; margin-left:8px}
+.filters{display:flex; gap:8px}
+.filters button{background:#0d1524; border:1px solid var(--border); color:var(--muted);
+  padding:7px 12px; border-radius:8px; font-size:12px; cursor:pointer}
+.filters button:hover{border-color:#3d5377; color:var(--text)}
+.filters button.active{background:#16263f; border-color:#3d6da8; color:#cfe4ff}
+
+.legend{display:flex; gap:16px; flex-wrap:wrap; color:var(--muted); font-size:12px;
+  margin:2px 0 12px}
+.lg{display:inline-flex; align-items:center; gap:7px}
+.dot{width:9px; height:9px; border-radius:50%; display:inline-block}
+.dot.ok{background:var(--ok)} .dot.warn{background:var(--warn)}
+.dot.bad{background:var(--bad)} .dot.unknown{background:var(--unknown)}
+.bus-key{color:var(--faint); font-size:11.5px; margin:-4px 0 10px}
+.bus-key b{color:var(--muted); font-weight:700}
+
+.svg-wrap{overflow-x:auto; background:
+  radial-gradient(900px 500px at 20% 0%, #0e1b2e 0%, transparent 65%), #0a111d;
+  border:1px solid #182338; border-radius:12px; padding:8px}
+svg.topology{display:block; width:100%; min-width:1180px; height:auto}
+.bus{stroke:#2b3b56; stroke-width:2}
+.trunk{stroke:#3c5172; stroke-width:3; fill:none}
+.stub{stroke:#2b3b56; stroke-width:1.5}
+.link{stroke:#4f6a90; stroke-width:2; fill:none}
+.dash{stroke:#3d5377; stroke-width:1.6; fill:none; stroke-dasharray:6 5}
+.fault-link{stroke:var(--bad); stroke-width:2.2; fill:none; stroke-dasharray:7 5}
+.arrowhead{fill:#5d7aa3} .arrowhead.red{fill:var(--bad)}
+.lane-label{fill:var(--muted); font-size:11px; font-weight:700; letter-spacing:.12em;
+  text-transform:uppercase; paint-order:stroke; stroke:#0a111d; stroke-width:4px;
+  stroke-linejoin:round}
+.tiny{fill:var(--muted); font-size:10.5px}
+.tiny.red{fill:var(--bad); paint-order:stroke; stroke:#0a111d; stroke-width:4px;
+  stroke-linejoin:round}
+.mod .box{fill:var(--panel2); stroke:#2c3d58; stroke-width:1.6}
+.mod.status-ok .box{stroke:#2f9e6f}
+.mod.status-warn .box{stroke:var(--warn)}
+.mod.status-fault .box{stroke:var(--bad); stroke-width:2.2; fill:#27131a}
+.mod.status-offline .box{stroke:var(--bad); stroke-width:2.4; fill:#2a1218; stroke-dasharray:7 5;
+  animation:pulse 1.9s ease-in-out infinite}
+.mod.status-unknown .box{stroke:var(--unknown); stroke-dasharray:5 4; fill:#121a28}
+.mod.status-fault .box, .mod.status-offline .box{filter:drop-shadow(0 0 7px #ff4d5e40)}
+.mod:hover .box{stroke:#7fb8ff}
+.mod.selected .box{stroke:var(--accent); stroke-width:3.2}
+@keyframes pulse{0%,100%{opacity:.82} 50%{opacity:1}}
+.addr{fill:var(--muted); font-size:10.5px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  letter-spacing:.04em}
+.name{fill:var(--text); font-size:13.5px; font-weight:700}
+.sub{fill:#9fb2cc; font-size:9.5px}
+
+body[data-filter="faults"] .mod.status-ok,
+body[data-filter="faults"] .mod.status-unknown{opacity:.13}
+body[data-filter="faults"] tbody tr.status-ok,
+body[data-filter="faults"] tbody tr.status-unknown{display:none}
+
+.table-wrap{overflow-x:auto}
+table{width:100%; border-collapse:collapse; font-size:13px}
+th{color:var(--faint); font-size:10.5px; letter-spacing:.11em; text-transform:uppercase;
+  text-align:left; padding:9px 12px; border-bottom:1px solid var(--border); font-weight:700}
+td{padding:9px 12px; border-bottom:1px solid #1a2539; vertical-align:middle}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:#111a2b}
+tbody tr:last-child td{border-bottom:0}
+td.num{font-variant-numeric:tabular-nums; color:var(--muted)}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace; color:#8ec5ff; font-size:12px}
+.note{color:var(--muted); font-size:12px}
+.q{color:var(--warn)}
+.muted{color:var(--faint)}
+.pill{display:inline-block; padding:3px 8px; border-radius:999px; font-size:10.5px;
+  font-weight:700; letter-spacing:.05em; border:1px solid var(--border); color:var(--muted);
+  background:#0d1524; margin:1px 3px 1px 0}
+.pill.ok{color:var(--ok); border-color:#1f4f3c}
+.pill.warn{color:var(--warn); border-color:#5a4520}
+.pill.fault,.pill.offline{color:var(--bad); border-color:#5a2430; background:#1e1016}
+.pill.unknown{color:var(--unknown)}
+
+.chain{display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+.node{background:var(--panel2); border:1px solid var(--border); border-radius:10px;
+  padding:11px 14px; min-width:150px; text-align:center}
+.node b{display:block; font-size:13.5px}
+.node span{display:block; font-size:11px; color:var(--muted); margin-top:3px}
+.node.bad{border-color:#5a2430; background:#1e1016}
+.node.warn{border-color:#5a4520; background:#1d1710}
+.chain .arr{color:var(--faint); font-size:18px}
+
+.timeline{border-left:2px solid #24324a; margin-left:8px; padding-left:22px}
+.t{position:relative; padding:0 0 18px}
+.t:last-child{padding-bottom:0}
+.t::before{content:""; position:absolute; left:-28px; top:5px; width:10px; height:10px;
+  border-radius:50%; background:var(--accent); box-shadow:0 0 0 4px #0f1726}
+.t.bad::before{background:var(--bad)} .t.warn::before{background:var(--warn)}
+.t.ok::before{background:var(--ok)}
+.t .when{font-size:11px; letter-spacing:.08em; color:var(--faint); text-transform:uppercase;
+  font-weight:700}
+.t .what{margin-top:3px; font-size:13.5px}
+.t .what small{color:var(--muted); display:block; margin-top:2px}
+
+.checks{list-style:none; margin:0; padding:0; counter-reset:step}
+.checks li{position:relative; padding:10px 0 10px 38px; border-bottom:1px solid #1a2539;
+  counter-increment:step; font-size:13.5px}
+.checks li:last-child{border-bottom:0}
+.checks li::before{content:counter(step); position:absolute; left:0; top:9px; width:24px;
+  height:24px; border-radius:7px; background:#13213a; border:1px solid #2b4164;
+  color:#8ec5ff; font-size:11px; font-weight:800; display:grid; place-items:center}
+.checks b{color:#fff}
+.checks span{color:var(--muted); display:block; font-size:12.5px; margin-top:2px}
+
+.split{display:grid; grid-template-columns:1.15fr .85fr; gap:22px}
+@media (max-width:1050px){
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .split{grid-template-columns:1fr}
+}
+@media (max-width:620px){
+  .wrap{padding:18px 14px 40px}
+  .cards{grid-template-columns:1fr}
+  .hero{align-items:flex-start}
+}
+footer{margin-top:34px; padding-top:18px; border-top:1px solid var(--border);
+  color:var(--faint); font-size:12px}
+footer b{color:var(--muted)}
+</style>
+</head>
+<body data-filter="all">
+<div class="wrap">
+
+  <header class="hero">
+    <div>
+      <p class="eyebrow">Diagnostic topology · read-only scan</p>
+      <h1>2014 BMW 428i <span>F32 · N20 · ZF 8HP</span></h1>
+      <p class="sub">VIN <b>WBA3N3109EF709302</b> · ~154,000 km · compiled 2026-12-02</p>
+    </div>
+    <div class="badges">
+      <span class="badge bad">Fuse box contact</span>
+      <span class="badge bad">EKP offline — symptom</span>
+      <span class="badge bad">CDA524 active</span>
+      <span class="badge ok">19 modules scanned</span>
+      <span class="badge warn">14.5 V running</span>
+    </div>
+  </header>
+
+  <section class="cards">
+    <div class="card bad">
+      <div class="k">Root cause — reproduced</div>
+      <div class="v">Rear fuse carrier</div>
+      <div class="d">Loose sockets at 151/152/153. New fuses → immediate start; wiggling the box killed it.</div>
+    </div>
+    <div class="card bad">
+      <div class="k">DME faults</div>
+      <div class="v">CDA524 + 138102</div>
+      <div class="d">EKP status missing; exhaust-flap output shorted to ground (separate circuit).</div>
+    </div>
+    <div class="card warn">
+      <div class="k">Consequence</div>
+      <div class="v">EKP offline → no start</div>
+      <div class="d">Intermittent feed → 0x17 silent → low rail pressure → rough / no-start.</div>
+    </div>
+    <div class="card ok">
+      <div class="k">Not the cause</div>
+      <div class="v">14.5 V running</div>
+      <div class="d">Battery and charging are fine when the contact is good. The 9.3 V was the loose contact.</div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2>Network topology <span class="n">addresses from the live HSFZ scan</span></h2>
+      <div class="filters">
+        <button data-filter="all" class="active">All modules</button>
+        <button data-filter="faults">Faults only</button>
+      </div>
+    </div>
+    <div class="legend">
+      <span class="lg"><i class="dot bad"></i> active / no response</span>
+      <span class="lg"><i class="dot warn"></i> active, unrelated</span>
+      <span class="lg"><i class="dot ok"></i> responding, 0 active</span>
+      <span class="lg"><i class="dot unknown"></i> unidentified / alias</span>
+      <span class="lg">click a table row to highlight it</span>
+    </div>
+    <div class="bus-key">
+      Bus key: <b>PT-CAN / PT-CAN2</b> powertrain · <b>FlexRay</b> chassis ·
+      <b>K-CAN2</b> body · <b>LIN</b> body sub-bus
+    </div>
+    <div class="svg-wrap">
+      <svg viewBox="0 0 1500 930" class="topology" role="img" aria-label="BMW F32 diagnostic network topology"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" class="arrowhead"/></marker><marker id="arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" class="arrowhead red"/></marker></defs><g class="mod status-ok" data-addr=""><title>Laptop () — ENET 100BASE-TX</title><rect x="40" y="30" width="170" height="64" rx="9" class="box"/><text x="53" y="67" class="name">Laptop</text><text x="53" y="82" class="sub">ENET 100BASE-TX</text></g><path d="M210 62 L 292 62" class="link" marker-end="url(#arrow)"/><text x="222" y="52" class="tiny">ENET</text><g class="mod status-warn" data-addr="0x10"><title>ZGW gateway (0x10) — gateway · HSFZ 6801</title><rect x="300" y="30" width="220" height="64" rx="9" class="box"/><text x="313" y="48" class="addr">0x10</text><text x="313" y="67" class="name">ZGW gateway</text><text x="313" y="82" class="sub">gateway · HSFZ 6801</text></g><path d="M410 94 L410 112 L180 112 L180 860" class="trunk"/><line x1="180" y1="210" x2="1460" y2="210" class="bus"/><text x="195" y="198" class="lane-label">PT-CAN</text><line x1="180" y1="430" x2="1460" y2="430" class="bus"/><text x="195" y="418" class="lane-label">FLEXRAY</text><line x1="180" y1="650" x2="1460" y2="650" class="bus"/><text x="195" y="638" class="lane-label">K-CAN2</text><line x1="180" y1="860" x2="1460" y2="860" class="bus"/><text x="195" y="848" class="lane-label">LIN</text><line x1="335.0" y1="183" x2="335.0" y2="210" class="stub"/><line x1="725.0" y1="183" x2="725.0" y2="210" class="stub"/><line x1="525.0" y1="183" x2="525.0" y2="210" class="stub"/><line x1="335.0" y1="403" x2="335.0" y2="430" class="stub"/><line x1="525.0" y1="403" x2="525.0" y2="430" class="stub"/><line x1="277.5" y1="618" x2="277.5" y2="650" class="stub"/><line x1="447.5" y1="618" x2="447.5" y2="650" class="stub"/><line x1="617.5" y1="618" x2="617.5" y2="650" class="stub"/><line x1="787.5" y1="618" x2="787.5" y2="650" class="stub"/><line x1="957.5" y1="618" x2="957.5" y2="650" class="stub"/><line x1="1127.5" y1="618" x2="1127.5" y2="650" class="stub"/><line x1="1297.5" y1="618" x2="1297.5" y2="650" class="stub"/><line x1="447.5" y1="690" x2="447.5" y2="650" class="stub"/><line x1="617.5" y1="690" x2="617.5" y2="650" class="stub"/><line x1="787.5" y1="690" x2="787.5" y2="650" class="stub"/><line x1="957.5" y1="690" x2="957.5" y2="650" class="stub"/><line x1="1127.5" y1="690" x2="1127.5" y2="650" class="stub"/><line x1="1297.5" y1="690" x2="1297.5" y2="650" class="stub"/><g class="mod status-fault" data-addr="0x12"><title>DME (0x12) — CDA524 + 138102</title><rect x="260" y="125" width="150" height="58" rx="9" class="box"/><text x="273" y="143" class="addr">0x12</text><text x="273" y="162" class="name">DME</text><text x="273" y="177" class="sub">CDA524 + 138102</text></g><g class="mod status-offline" data-addr="0x17"><title>EKP (0x17) — NO RESPONSE · feed lost</title><rect x="640" y="125" width="170" height="58" rx="9" class="box"/><text x="653" y="143" class="addr">0x17</text><text x="653" y="162" class="name">EKP</text><text x="653" y="177" class="sub">NO RESPONSE · feed lost</text></g><g class="mod status-ok" data-addr="0x18"><title>EGS (0x18) — 58 stored · 0 active</title><rect x="450" y="125" width="150" height="58" rx="9" class="box"/><text x="463" y="143" class="addr">0x18</text><text x="463" y="162" class="name">EGS</text><text x="463" y="177" class="sub">58 stored · 0 active</text></g><g class="mod status-ok" data-addr="0x29"><title>DSC/ABS (0x29) — likely DSC · 0 DTCs</title><rect x="260" y="345" width="150" height="58" rx="9" class="box"/><text x="273" y="363" class="addr">0x29</text><text x="273" y="382" class="name">DSC/ABS</text><text x="273" y="397" class="sub">likely DSC · 0 DTCs</text></g><g class="mod status-ok" data-addr="0x30"><title>EPS (0x30) — 50 stored · 0 active</title><rect x="450" y="345" width="150" height="58" rx="9" class="box"/><text x="463" y="363" class="addr">0x30</text><text x="463" y="382" class="name">EPS</text><text x="463" y="397" class="sub">50 stored · 0 active</text></g><g class="mod status-warn" data-addr="0x40"><title>CAS (0x40) — mirror LIN active</title><rect x="200" y="560" width="155" height="58" rx="9" class="box"/><text x="213" y="578" class="addr">0x40</text><text x="213" y="597" class="name">CAS</text><text x="213" y="612" class="sub">mirror LIN active</text></g><g class="mod status-ok" data-addr="0x60"><title>KOMBI (0x60) — 128 stored · 0 active</title><rect x="370" y="560" width="155" height="58" rx="9" class="box"/><text x="383" y="578" class="addr">0x60</text><text x="383" y="597" class="name">KOMBI</text><text x="383" y="612" class="sub">128 stored · 0 active</text></g><g class="mod status-unknown" data-addr="0x72"><title>FEM/BDC? (0x72) — 287 stored · 0 active</title><rect x="540" y="560" width="155" height="58" rx="9" class="box"/><text x="553" y="578" class="addr">0x72</text><text x="553" y="597" class="name">FEM/BDC?</text><text x="553" y="612" class="sub">287 stored · 0 active</text></g><g class="mod status-ok" data-addr="0x78"><title>IHKA (0x78) — 8 stored · 0 active</title><rect x="710" y="560" width="155" height="58" rx="9" class="box"/><text x="723" y="578" class="addr">0x78</text><text x="723" y="597" class="name">IHKA</text><text x="723" y="612" class="sub">8 stored · 0 active</text></g><g class="mod status-warn" data-addr="0x6D"><title>SMFA (0x6D) — 802A08 active</title><rect x="880" y="560" width="155" height="58" rx="9" class="box"/><text x="893" y="578" class="addr">0x6D</text><text x="893" y="597" class="name">SMFA</text><text x="893" y="612" class="sub">802A08 active</text></g><g class="mod status-ok" data-addr="0x6E"><title>SMBF (0x6E) — 152 stored · 0 active</title><rect x="1050" y="560" width="155" height="58" rx="9" class="box"/><text x="1063" y="578" class="addr">0x6E</text><text x="1063" y="597" class="name">SMBF</text><text x="1063" y="612" class="sub">152 stored · 0 active</text></g><g class="mod status-ok" data-addr="0x56"><title>FZD (0x56) — 56 stored · 0 active</title><rect x="1220" y="560" width="155" height="58" rx="9" class="box"/><text x="1233" y="578" class="addr">0x56</text><text x="1233" y="597" class="name">FZD</text><text x="1233" y="612" class="sub">56 stored · 0 active</text></g><g class="mod status-ok" data-addr="0x67"><title>CON (0x67) — 20 stored · 0 active</title><rect x="370" y="690" width="155" height="58" rx="9" class="box"/><text x="383" y="708" class="addr">0x67</text><text x="383" y="727" class="name">CON</text><text x="383" y="742" class="sub">20 stored · 0 active</text></g><g class="mod status-ok" data-addr="0x35"><title>TBX (0x35) — 7 stored · 0 active</title><rect x="540" y="690" width="155" height="58" rx="9" class="box"/><text x="553" y="708" class="addr">0x35</text><text x="553" y="727" class="name">TBX</text><text x="553" y="742" class="sub">7 stored · 0 active</text></g><g class="mod status-ok" data-addr="0x3F"><title>ASD (0x3F) — 12 stored · 0 active</title><rect x="710" y="690" width="155" height="58" rx="9" class="box"/><text x="723" y="708" class="addr">0x3F</text><text x="723" y="727" class="name">ASD</text><text x="723" y="742" class="sub">12 stored · 0 active</text></g><g class="mod status-ok" data-addr="0x01"><title>ACSM (0x01) — 22 stored · 0 active</title><rect x="880" y="690" width="155" height="58" rx="9" class="box"/><text x="893" y="708" class="addr">0x01</text><text x="893" y="727" class="name">ACSM</text><text x="893" y="742" class="sub">22 stored · 0 active</text></g><g class="mod status-unknown" data-addr="0x5E"><title>PDC? (0x5E) — 21 stored · 0 active</title><rect x="1050" y="690" width="155" height="58" rx="9" class="box"/><text x="1063" y="708" class="addr">0x5E</text><text x="1063" y="727" class="name">PDC?</text><text x="1063" y="742" class="sub">21 stored · 0 active</text></g><g class="mod status-unknown" data-addr="0x86"><title>KOMBI alias (0x86) — mirrors 0x60</title><rect x="1220" y="690" width="155" height="58" rx="9" class="box"/><text x="1233" y="708" class="addr">0x86</text><text x="1233" y="727" class="name">KOMBI alias</text><text x="1233" y="742" class="sub">mirrors 0x60</text></g><g class="mod status-warn" data-addr=""><title>LPFP () — in-tank pump · not driven</title><rect x="640" y="250" width="170" height="58" rx="9" class="box"/><text x="653" y="287" class="name">LPFP</text><text x="653" y="302" class="sub">in-tank pump · not driven</text></g><g class="mod status-warn" data-addr=""><title>HPFP () — rail pressure low</title><rect x="880" y="250" width="170" height="58" rx="9" class="box"/><text x="893" y="287" class="name">HPFP</text><text x="893" y="302" class="sub">rail pressure low</text></g><path d="M725 183 L725 242" class="fault-link" marker-end="url(#arrowRed)"/><path d="M810 279 L872 279" class="fault-link" marker-end="url(#arrowRed)"/><text x="900" y="340" class="tiny red">low pressure → rough / no-start</text><path d="M410 125 C480 80 570 80 640 125" class="fault-link" marker-end="url(#arrowRed)"/><text x="535" y="108" class="tiny red">0x335 missing → CDA524</text><path d="M277.5 618 L277.5 860 L370 860" class="dash"/><g class="mod status-warn" data-addr=""><title>Mirror L () — LIN slave · active</title><rect x="370" y="785" width="180" height="58" rx="9" class="box"/><text x="383" y="822" class="name">Mirror L</text><text x="383" y="837" class="sub">LIN slave · active</text></g><g class="mod status-warn" data-addr=""><title>Mirror R () — LIN slave · active</title><rect x="570" y="785" width="180" height="58" rx="9" class="box"/><text x="583" y="822" class="name">Mirror R</text><text x="583" y="837" class="sub">LIN slave · active</text></g><g class="mod status-unknown" data-addr=""><title>Rain/light () — LIN · historical</title><rect x="770" y="785" width="180" height="58" rx="9" class="box"/><text x="783" y="822" class="name">Rain/light</text><text x="783" y="837" class="sub">LIN · historical</text></g><g class="mod status-unknown" data-addr=""><title>Belt extender () — LIN · historical</title><rect x="970" y="785" width="180" height="58" rx="9" class="box"/><text x="983" y="822" class="name">Belt extender</text><text x="983" y="837" class="sub">LIN · historical</text></g></svg>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2>Fault chain <span class="n">why the car cranks but does not start</span></h2>
+    </div>
+    <div class="chain">
+      <div class="node bad"><b>Rear fuse carrier</b><span>151/152/153 loose</span></div>
+      <div class="arr">→</div>
+      <div class="node bad"><b>Feed interrupt</b><span>EKP / DME power</span></div>
+      <div class="arr">→</div>
+      <div class="node bad"><b>EKP 0x17</b><span>drops offline</span></div>
+      <div class="arr">→</div>
+      <div class="node warn"><b>CDA524</b><span>no 0x335 status</span></div>
+      <div class="arr">→</div>
+      <div class="node bad"><b>No start</b><span>fuel pump not driven</span></div>
+    </div>
+    <p class="small" style="margin-top:12px">
+      Separate from the no-start: <b>138102 exhaust flap activation — short circuit to ground</b>.
+      Inspect the rear flap actuator/wiring after the car runs.
+    </p>
+  </section>
+
+  <div class="split">
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Module map <span class="n">19 responders + EKP offline</span></h2>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Addr</th><th>Module</th><th>Bus</th><th>Stored</th>
+              <th>Active</th><th>Status</th><th>Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="status-warn" data-addr="0x10"><td><code>0x10</code></td><td>ZGW</td><td>Gateway</td><td class="num">35</td><td><span class="pill warn">801C20</span></td><td><span class="pill warn">active</span></td><td class="note">central gateway; fault memory full</td></tr><tr class="status-unknown" data-addr="0x63"><td><code>0x63</code></td><td>0x63 alias <span class="q">?</span></td><td>Gateway</td><td class="num">0</td><td><span class="muted">—</span></td><td><span class="pill unknown">unidentified</span></td><td class="note">gateway-adjacent; no DTCs</td></tr><tr class="status-fault" data-addr="0x12"><td><code>0x12</code></td><td>DME</td><td>PT-CAN</td><td class="num">2</td><td><span class="pill fault">CDA524</span><span class="pill fault">138102</span></td><td><span class="pill fault">ROOT CAUSE</span></td><td class="note">engine electronics; EKP status + exhaust flap</td></tr><tr class="status-offline" data-addr="0x17"><td><code>0x17</code></td><td>EKP</td><td>PT-CAN</td><td class="num">—</td><td><span class="muted">—</span></td><td><span class="pill offline">NO RESPONSE</span></td><td class="note">fuel-pump control; feed lost upstream</td></tr><tr class="status-ok" data-addr="0x18"><td><code>0x18</code></td><td>EGS</td><td>PT-CAN</td><td class="num">58</td><td><span class="muted">—</span></td><td><span class="pill ok">responding</span></td><td class="note">transmission</td></tr><tr class="status-ok" data-addr="0x29"><td><code>0x29</code></td><td>DSC/ABS</td><td>FlexRay</td><td class="num">0</td><td><span class="muted">—</span></td><td><span class="pill ok">responding</span></td><td class="note">likely DSC; 0 DTCs</td></tr><tr class="status-ok" data-addr="0x30"><td><code>0x30</code></td><td>EPS</td><td>FlexRay</td><td class="num">50</td><td><span class="muted">—</span></td><td><span class="pill ok">responding</span></td><td class="note">electric power steering</td></tr><tr class="status-ok" data-addr="0x01"><td><code>0x01</code></td><td>ACSM</td><td>K-CAN2</td><td class="num">22</td><td><span class="muted">—</span></td><td><span class="pill ok">responding</span></td><td class="note">crash safety / airbag</td></tr><tr class="status-ok" data-addr="0x35"><td><code>0x35</code></td><td>TBX</td><td>K-CAN2</td><td class="num">7</td><td><span class="muted">—</span></td><td><span class="pill ok">responding</span></td><td class="note">touchbox</td></tr><tr class="status-ok" data-addr="0x3F"><td><code>0x3F</code></td><td>ASD</td><td>K-CAN2</td><td class="num">12</td><td><span class="muted">—</span></td><td><span class="pill ok">responding</span></td><td class="note">active sound design</td></tr><tr class="status-warn" data-addr="0x40"><td><code>0x40</code></td><td>CAS</td><td>K-CAN2</td><td class="num">188</td><td><span class="pill warn">D90D0A</span><span class="pill warn">D90D0D</span></td><td><span class="pill warn">active</span></td><td class="note">mirror LIN slaves active</td></tr><tr class="status-ok" data-addr="0x56"><td><code>0x56</code></td><td>FZD</td><td>K-CAN2</td><td class="num">56</td><td><span class="muted">—</span></td><td><span class="pill ok">responding</span></td><td class="note">roof function centre</td></tr><tr class="status-unknown" data-addr="0x5E"><td><code>0x5E</code></td><td>PDC? <span class="q">?</span></td><td>K-CAN2</td><td class="num">21</td><td><span class="muted">—</span></td><td><span class="pill unknown">unidentified</span></td><td class="note">unconfirmed; 8026xx codes</td></tr><tr class="status-ok" data-addr="0x60"><td><code>0x60</code></td><td>KOMBI</td><td>K-CAN2</td><td class="num">128</td><td><span class="muted">—</span></td><td><span class="pill ok">responding</span></td><td class="note">instrument cluster</td></tr><tr class="status-ok" data-addr="0x67"><td><code>0x67</code></td><td>CON</td><td>K-CAN2</td><td class="num">20</td><td><span class="muted">—</span></td><td><span class="pill ok">responding</span></td><td class="note">iDrive controller</td></tr><tr class="status-warn" data-addr="0x6D"><td><code>0x6D</code></td><td>SMFA</td><td>K-CAN2</td><td class="num">142</td><td><span class="pill warn">802A08</span></td><td><span class="pill warn">active</span></td><td class="note">driver seat module</td></tr><tr class="status-ok" data-addr="0x6E"><td><code>0x6E</code></td><td>SMBF</td><td>K-CAN2</td><td class="num">152</td><td><span class="muted">—</span></td><td><span class="pill ok">responding</span></td><td class="note">passenger seat module</td></tr><tr class="status-unknown" data-addr="0x72"><td><code>0x72</code></td><td>FEM/BDC? <span class="q">?</span></td><td>K-CAN2</td><td class="num">287</td><td><span class="muted">—</span></td><td><span class="pill unknown">unidentified</span></td><td class="note">unconfirmed; 0301xx codes</td></tr><tr class="status-ok" data-addr="0x78"><td><code>0x78</code></td><td>IHKA</td><td>K-CAN2</td><td class="num">8</td><td><span class="muted">—</span></td><td><span class="pill ok">responding</span></td><td class="note">climate control</td></tr><tr class="status-unknown" data-addr="0x86"><td><code>0x86</code></td><td>KOMBI alias <span class="q">?</span></td><td>K-CAN2</td><td class="num">128</td><td><span class="muted">—</span></td><td><span class="pill unknown">unidentified</span></td><td class="note">mirrors 0x60 code set</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Timeline</h2>
+      </div>
+      <div class="timeline">
+        <div class="t warn">
+          <div class="when">2026-12-01 · 18:27</div>
+          <div class="what">Low-voltage scan<small>68 codes / 16 systems; mostly undervoltage, plus CDA524, 110001, 11A002.</small></div>
+        </div>
+        <div class="t">
+          <div class="when">2026-12-01 · 18:41</div>
+          <div class="what">Codes cleared, rescanned<small>63 of 68 gone; CDA524 persists. Four unrelated body codes remain.</small></div>
+        </div>
+        <div class="t">
+          <div class="when">2026-12-01 · 18:45</div>
+          <div class="what">Ran rough, rescanned<small>Same five codes; CDA524 still current.</small></div>
+        </div>
+        <div class="t warn">
+          <div class="when">2026-12-01 · 18:51</div>
+          <div class="what">Battery check<small>12.587 → 12.6 V; rough again immediately, then no start.</small></div>
+        </div>
+        <div class="t ok">
+          <div class="when">2026-12-02 · 15:20</div>
+          <div class="what">Live ENET scan<small>19 modules; CDA524 active 0x2F; EKP 0x17 absent.</small></div>
+        </div>
+        <div class="t">
+          <div class="when">2026-12-02 · 15:30</div>
+          <div class="what">“Braking and Stability” on dash<small>Transient during module sessions; no active DSC/ICM codes.</small></div>
+        </div>
+        <div class="t bad">
+          <div class="when">2026-12-02 · fuse check</div>
+          <div class="what">151/152/153 replaced<small>Engine started immediately; 14.5 V. Wiggling the box killed it; sockets fit loosely.</small></div>
+        </div>
+        <div class="t bad">
+          <div class="when">2026-12-02 · 20:16</div>
+          <div class="what">Deep scan via other tool<small>DME alive; CDA524 + 138102 exhaust flap short to ground; 15/19 systems normal.</small></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2>Next checks <span class="n">cheap → expensive</span></h2>
+    </div>
+    <ol class="checks">
+      <li><b>Replace the rear fuse carrier</b><span>Loose sockets at 151/152/153. New fuses are a temporary fix; a spread terminal will loosen again.</span></li>
+      <li><b>Inspect for heat, water and loose terminals</b><span>Brown/melted plastic, corrosion, damaged back-side connectors or a loose main feed.</span></li>
+      <li><b>Check the main feed and ground</b><span>With ignition off, wiggle the main connector and look for voltage changes. Do not wiggle fuses with the engine running.</span></li>
+      <li><b>Re-scan after repair</b><span>EKP 0x17 should answer; CDA524 should go historical. Save the scan before clearing.</span></li>
+      <li><b>Verify under load</b><span>14.5 V at 151/165 running, with no drop when the box or harness is flexed.</span></li>
+      <li><b>Only then suspect the EKP</b><span>If 0x17 is still silent on a known-good supply, measure EKP power/ground and pump current.</span></li>
+    </ol>
+  </section>
+
+  <footer>
+    <p><b>Sources:</b> live HSFZ capture <code>captures/20261202-live-dtc.json</code>,
+    BD300 reports in <code>Scan Reports/</code>, and <code>bmw-428i-diagnosis-notes.md</code>.
+    <b>Read-only:</b> no coding, clearing or actuator tests were performed.</p>
+    <p>Bus grouping is a diagnostic simplification, not a wiring diagram. Module names are
+    inferred from DTC prefixes and the BD300 report; entries marked <span class="q">?</span>
+    or “alias” are unconfirmed. The car’s link-local IP can change between sessions — use the
+    reader’s <code>discover</code> command.</p>
+  </footer>
+
+</div>
+<script>
+const buttons = document.querySelectorAll('[data-filter]');
+buttons.forEach(btn => btn.addEventListener('click', () => {
+  buttons.forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.body.dataset.filter = btn.dataset.filter;
+}));
+document.querySelectorAll('tr[data-addr]').forEach(row => {
+  row.addEventListener('click', () => {
+    document.querySelectorAll('.mod.selected').forEach(el => el.classList.remove('selected'));
+    const target = document.querySelector('.mod[data-addr="' + row.dataset.addr + '"]');
+    if (target) target.classList.add('selected');
+  });
+});
+</script>
+</body>
+</html>
