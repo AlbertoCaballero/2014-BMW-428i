@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2014 BMW 428i — EKP connector &amp; PT-CAN wiring check</title>
+<style>
+:root{
+  --bg:#080d16; --panel:#0f1726; --panel2:#141e30; --panel3:#18243a;
+  --border:#23324b; --text:#e8eef9; --muted:#8ea3c0; --faint:#61748f;
+  --accent:#4da3ff; --ok:#34d399; --warn:#f5a623; --bad:#ff4d5e; --unknown:#7d8ca3;
+  --can:#a78bfa; --red:#ff6b7a; --blue:#60a5fa;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; color:var(--text);
+  background:
+    radial-gradient(1200px 650px at 8% -12%, #12263f 0%, transparent 60%),
+    radial-gradient(900px 520px at 100% 0%, #1b1330 0%, transparent 55%),
+    var(--bg);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Inter, sans-serif;
+  line-height:1.5;
+}
+.wrap{max-width:1280px; margin:0 auto; padding:28px 24px 64px}
+.hero{padding-bottom:20px; border-bottom:1px solid var(--border)}
+.eyebrow{margin:0 0 6px; color:var(--accent); font-size:11px; font-weight:700;
+  letter-spacing:.20em; text-transform:uppercase}
+h1{margin:0; font-size:clamp(26px,3.4vw,42px); line-height:1.1; letter-spacing:-.025em}
+h1 span{color:var(--muted); font-weight:500}
+.sub{margin:10px 0 0; color:var(--muted); font-size:14px; max-width:980px}
+.badges{display:flex; gap:8px; flex-wrap:wrap; margin-top:14px}
+.badge{display:inline-flex; align-items:center; gap:6px; padding:6px 11px;
+  border:1px solid var(--border); border-radius:999px; font-size:10.5px;
+  letter-spacing:.10em; text-transform:uppercase; font-weight:700; color:var(--muted)}
+.badge.bad{color:var(--bad); border-color:#5a2430; background:#1e1016}
+.badge.warn{color:var(--warn); border-color:#5a4520; background:#1d1710}
+.badge.ok{color:var(--ok); border-color:#1f4f3c; background:#0f1d18}
+
+.cards{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:12px; margin:22px 0}
+@media(max-width:1050px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.cards{grid-template-columns:1fr}}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel)); border:1px solid var(--border);
+  border-radius:14px; padding:14px 15px; position:relative; overflow:hidden}
+.card::before{content:""; position:absolute; inset:0 auto 0 0; width:4px; background:var(--accent)}
+.card.bad::before{background:var(--bad)} .card.warn::before{background:var(--warn)}
+.card.ok::before{background:var(--ok)}
+.card .k{font-size:9.5px; letter-spacing:.13em; text-transform:uppercase; color:var(--faint); font-weight:700}
+.card .v{font-size:18px; font-weight:750; margin-top:5px; letter-spacing:-.01em}
+.card .d{font-size:12px; color:var(--muted); margin-top:4px}
+.card.bad .v{color:var(--bad)} .card.ok .v{color:var(--ok)} .card.warn .v{color:var(--warn)}
+
+.panel{background:var(--panel); border:1px solid var(--border); border-radius:16px;
+  padding:18px 18px 20px; margin-bottom:20px}
+.panel-head{display:flex; justify-content:space-between; align-items:center; gap:14px;
+  flex-wrap:wrap; margin-bottom:12px}
+h2{margin:0; font-size:17px; letter-spacing:-.01em}
+h2 .n{color:var(--faint); font-weight:500; font-size:13px; margin-left:8px}
+h3{font-size:13.5px; margin:16px 0 8px; letter-spacing:.01em}
+p{margin:6px 0}
+.note{color:var(--muted); font-size:12.5px}
+.legend{display:flex; gap:16px; flex-wrap:wrap; color:var(--muted); font-size:12px; margin:4px 0 10px}
+.lg{display:inline-flex; align-items:center; gap:7px}
+.swatch{width:24px; height:5px; border-radius:99px; display:inline-block}
+.swatch.ok{background:var(--ok)} .swatch.bad{background:var(--bad)}
+.swatch.can{background:var(--blue)} .swatch.wake{background:var(--warn)}
+
+.svg-wrap{overflow-x:auto; background:
+  radial-gradient(900px 500px at 20% 0%, #0e1b2e 0%, transparent 65%), #0a111d;
+  border:1px solid #182338; border-radius:12px; padding:8px}
+svg.schematic{display:block; width:100%; min-width:1120px; height:auto}
+.wire{fill:none; stroke-width:3; stroke-linecap:round; stroke-linejoin:round}
+.wire.ok{stroke:var(--ok)} .wire.bad{stroke:var(--bad); stroke-dasharray:10 7}
+.wire.blue{stroke:#5b9cff} .wire.can-red{stroke:#ff6b7a} .wire.pump{stroke:#f5a623}
+.wire.twist{stroke-width:2.4}
+.box{fill:#141e30; stroke:#2c3d58; stroke-width:1.6}
+.box.module{fill:#18243a; stroke:#4d6b94; stroke-width:2}
+.box.connector{fill:#101a2b; stroke:#58708f; stroke-width:2}
+.box.bad{fill:#24121a; stroke:var(--bad); stroke-width:2}
+.lbl{fill:var(--text); font-size:13px; font-weight:700}
+.lbl.sm{font-size:11.5px; font-weight:600; fill:var(--muted)}
+.lbl.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:11px}
+.big{font-size:14px; font-weight:750}
+.ok-t{fill:var(--ok)} .bad-t{fill:var(--bad)} .warn-t{fill:var(--warn)}
+.muted{fill:var(--muted)} .faint{fill:var(--faint)}
+.pin{fill:#1a2940; stroke:#3d5377; stroke-width:1.2}
+.pin-no{fill:#cfe4ff; font-size:10.5px; font-weight:700; font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.callout{fill:#1f1418; stroke:#6b2c3b; stroke-width:1.5}
+.callout-ok{fill:#0f1d18; stroke:#2b6b53; stroke-width:1.5}
+.open-x{stroke:var(--bad); stroke-width:3; fill:none; stroke-linecap:round}
+
+.split{display:grid; grid-template-columns:1.05fr .95fr; gap:16px}
+@media(max-width:900px){.split{grid-template-columns:1fr}}
+.box-card{background:var(--panel2); border:1px solid var(--border); border-radius:12px; padding:14px 15px}
+.box-card.bad{border-color:#5a2430; background:#1b1016}
+.box-card.ok{border-color:#1f4f3c; background:#0f1a16}
+.box-card h3{margin-top:0}
+
+table{width:100%; border-collapse:collapse; font-size:12.5px; margin-top:6px}
+th,td{text-align:left; padding:8px 9px; border-bottom:1px solid #1d2a3e; vertical-align:top}
+th{color:var(--faint); font-size:10px; text-transform:uppercase; letter-spacing:.11em; font-weight:700}
+td.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:11.5px}
+td.ok{color:var(--ok)} td.bad{color:var(--bad); font-weight:700} td.warn{color:var(--warn)}
+tr.suspect td{background:#201118}
+.pill{display:inline-block; padding:2px 7px; border-radius:999px; font-size:10px;
+  font-weight:700; letter-spacing:.06em; border:1px solid var(--border)}
+.pill.ok{color:var(--ok); border-color:#1f4f3c; background:#0f1d18}
+.pill.bad{color:var(--bad); border-color:#5a2430; background:#1e1016}
+.pill.warn{color:var(--warn); border-color:#5a4520; background:#1d1710}
+
+ol.steps{margin:8px 0 0; padding-left:20px}
+ol.steps li{margin:8px 0; color:#d6e1f2; font-size:13px}
+ol.steps li b{color:var(--text)}
+ul.tight{margin:6px 0 0; padding-left:19px; color:#d6e1f2; font-size:12.7px}
+ul.tight li{margin:4px 0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12px;
+  background:#0b1320; border:1px solid #1c2a40; padding:1px 5px; border-radius:5px; color:#cfe4ff}
+.warn-box{margin-top:14px; padding:12px 14px; border-radius:10px;
+  border:1px solid #5a4520; background:#1d1710; color:#f3ddb5; font-size:12.5px}
+.warn-box b{color:var(--warn)}
+.footer{color:var(--faint); font-size:11.5px; margin-top:20px; line-height:1.6}
+@media print{
+  body{background:#fff; color:#111}
+  .wrap{max-width:none; padding:0}
+  .panel,.card,.box-card{background:#fff; border-color:#bbb}
+  .svg-wrap{background:#fff}
+  .badge,.card .k,.sub,.note,.footer{color:#333}
+  .lbl,.lbl.sm,.muted,.faint{fill:#111}
+  .box,.box.module,.box.connector{fill:#fff; stroke:#333}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <p class="eyebrow">2014 BMW 428i (F32) · N20 · EKP / EKPS wiring</p>
+  <h1>EKP connector map <span>&amp; PT-CAN fault check</span></h1>
+  <p class="sub">
+    Basic schematic of the two EKP connectors, the measured values from 2026-12-18,
+    and the tests/repair steps for the <b>open red PT-CAN wire</b>. The white 16-pin
+    plug is the <b>main</b> connector; the black plug is the <b>pump output</b> connector.
+  </p>
+  <div class="badges">
+    <span class="badge bad">Primary fault: red PT-CAN open</span>
+    <span class="badge ok">Supply · wake-up · one CAN leg OK</span>
+    <span class="badge warn">Pump output not yet load-tested</span>
+  </div>
+</header>
+
+<section class="cards" aria-label="Measured values summary">
+  <div class="card ok">
+    <div class="k">White 16-pin · supply</div>
+    <div class="v">12.1 V</div>
+    <div class="d">Thickest supply wires, ignition on — normal. Load-test with a bulb to be sure.</div>
+  </div>
+  <div class="card bad">
+    <div class="k">White 16-pin · red PT-CAN</div>
+    <div class="v">18 MΩ / ~0 V</div>
+    <div class="d">To ground — wire is floating / open. Should be ~2.4–2.6 V like its partner.</div>
+  </div>
+  <div class="card ok">
+    <div class="k">White 16-pin · blue/red PT-CAN</div>
+    <div class="v">2.6 V</div>
+    <div class="d">To ground, ignition on — normal CAN bias on this leg.</div>
+  </div>
+  <div class="card ok">
+    <div class="k">White 16-pin · red/green wake-up</div>
+    <div class="v">11.1 V</div>
+    <div class="d">To ground, ignition on — terminal 15 wake-up present.</div>
+  </div>
+  <div class="card warn">
+    <div class="k">Black 4-pin · pump green–black</div>
+    <div class="v">0.9 Ω total</div>
+    <div class="d">Meter leads were 0.2 Ω → ~0.7 Ω net. Pump winding continuity plausible; not a running/load test.</div>
+  </div>
+</section>
+
+<section class="panel">
+  <div class="panel-head">
+    <h2>1. Basic schematic <span class="n">what is where, and where the break is</span></h2>
+  </div>
+  <div class="legend">
+    <span class="lg"><span class="swatch ok"></span> measured good / connected</span>
+    <span class="lg"><span class="swatch bad"></span> suspect / open</span>
+    <span class="lg"><span class="swatch can"></span> CAN pair</span>
+    <span class="lg"><span class="swatch wake"></span> pump output</span>
+  </div>
+  <div class="svg-wrap">
+    <svg class="schematic" viewBox="0 0 1160 660" role="img" aria-label="Schematic of white 16-pin main EKP connector, red open PT-CAN wire, and black 4-pin pump connector">
+      <!-- title strip -->
+      <text x="24" y="26" class="lbl">Vehicle harness side</text>
+      <text x="420" y="26" class="lbl">EKP / EKPS module</text>
+      <text x="870" y="26" class="lbl">Fuel pump</text>
+
+      <!-- ===== Left source boxes ===== -->
+      <!-- Fuse 165 -->
+      <rect x="24" y="64" width="210" height="64" rx="10" class="box"/>
+      <text x="38" y="88" class="lbl">Fuse F165 · 20 A</text>
+      <text x="38" y="108" class="lbl sm">Terminal 30B B+ feed</text>
+      <!-- ground -->
+      <rect x="24" y="166" width="210" height="58" rx="10" class="box"/>
+      <text x="38" y="190" class="lbl">Chassis ground</text>
+      <text x="38" y="209" class="lbl sm">EKP ground return</text>
+      <!-- wake up -->
+      <rect x="24" y="252" width="210" height="62" rx="10" class="box"/>
+      <text x="38" y="276" class="lbl">Terminal 15 wake-up</text>
+      <text x="38" y="295" class="lbl sm">ignition switched</text>
+      <!-- PT-CAN bus -->
+      <rect x="24" y="360" width="210" height="166" rx="10" class="box"/>
+      <text x="38" y="385" class="lbl">PT-CAN bus</text>
+      <text x="38" y="404" class="lbl sm">DME · EGS · other modules</text>
+      <text x="38" y="430" class="lbl mono" fill="#8fb8ff">blue/red</text>
+      <text x="130" y="430" class="lbl mono ok-t">2.6 V ✓</text>
+      <text x="38" y="464" class="lbl mono bad-t">red</text>
+      <text x="130" y="464" class="lbl mono bad-t">OPEN</text>
+      <text x="38" y="492" class="lbl sm">key off: pair ≈ 60 Ω</text>
+      <text x="38" y="510" class="lbl sm">key on: each ≈ 2.5 V</text>
+
+      <!-- ===== White 16-pin connector ===== -->
+      <!-- connector body -->
+      <rect x="318" y="58" width="74" height="488" rx="12" class="box connector"/>
+      <text x="355" y="45" text-anchor="middle" class="lbl sm">WHITE 16-pin</text>
+      <text x="355" y="562" text-anchor="middle" class="lbl sm">main connector</text>
+      <text x="355" y="578" text-anchor="middle" class="lbl sm">(vehicle harness)</text>
+
+      <!-- pin markers -->
+      <rect x="330" y="86" width="50" height="22" rx="5" class="pin"/><text x="355" y="102" text-anchor="middle" class="pin-no">pin 1</text>
+      <rect x="330" y="184" width="50" height="22" rx="5" class="pin"/><text x="355" y="200" text-anchor="middle" class="pin-no">pin 2</text>
+      <rect x="330" y="272" width="50" height="22" rx="5" class="pin"/><text x="355" y="288" text-anchor="middle" class="pin-no">pin 13</text>
+      <rect x="330" y="412" width="50" height="22" rx="5" class="pin"/><text x="355" y="428" text-anchor="middle" class="pin-no">pin 9</text>
+      <rect x="329" y="476" width="52" height="22" rx="5" class="pin" fill="#2a1218" stroke="#7a2b3b"/><text x="355" y="492" text-anchor="middle" class="pin-no" fill="#ffb3bd">pin 16</text>
+
+      <!-- wires left to connector -->
+      <path d="M234 96 H300 Q310 96 310 106 V112 Q310 122 320 122 H330" class="wire ok"/>
+      <text x="242" y="86" class="lbl sm ok-t">12.1 V ✓</text>
+
+      <path d="M234 195 H330" class="wire ok"/>
+      <text x="242" y="185" class="lbl sm ok-t">ground ✓</text>
+
+      <path d="M234 283 H330" class="wire ok"/>
+      <text x="242" y="273" class="lbl sm ok-t">11.1 V ✓</text>
+
+      <path d="M234 423 H330" class="wire blue"/>
+      <text x="242" y="413" class="lbl sm ok-t">2.6 V ✓</text>
+
+      <!-- red wire with OPEN break -->
+      <path d="M234 487 H278" class="wire bad"/>
+      <path d="M322 487 H330" class="wire bad"/>
+      <!-- break X -->
+      <line x1="288" y1="476" x2="312" y2="498" class="open-x"/>
+      <line x1="312" y1="476" x2="288" y2="498" class="open-x"/>
+      <rect x="252" y="522" width="218" height="70" rx="9" class="callout"/>
+      <text x="264" y="543" class="lbl bad-t">SUSPECT: red PT-CAN wire</text>
+      <text x="264" y="561" class="lbl sm">18 MΩ to ground, no voltage.</text>
+      <text x="264" y="577" class="lbl sm">Open at pin/terminal, splice, or branch.</text>
+
+      <!-- ===== EKP module ===== -->
+      <rect x="430" y="72" width="330" height="438" rx="16" class="box module"/>
+      <text x="595" y="112" text-anchor="middle" class="big">EKP / EKPS module</text>
+      <text x="595" y="132" text-anchor="middle" class="lbl sm">EKPM3 fuel-pump control unit</text>
+      <text x="595" y="152" text-anchor="middle" class="lbl sm">(right rear seat area)</text>
+
+      <!-- internal labels -->
+      <text x="466" y="198" class="lbl sm">Power + ground input</text>
+      <text x="466" y="298" class="lbl sm">Wake-up / ignition enable</text>
+      <text x="466" y="428" class="lbl sm">PT-CAN transceiver</text>
+      <text x="466" y="446" class="lbl sm">sends status 0x335 to DME</text>
+      <text x="466" y="482" class="lbl sm bad-t">missing CAN leg → no 0x335</text>
+      <text x="466" y="500" class="lbl sm bad-t">→ DME CDA524</text>
+      <text x="466" y="548" class="lbl sm">Module drives pump output</text>
+
+      <!-- connector to module wires -->
+      <path d="M392 97 H430" class="wire ok"/>
+      <path d="M392 195 H430" class="wire ok"/>
+      <path d="M392 283 H430" class="wire ok"/>
+      <path d="M392 423 H430" class="wire ok"/>
+      <path d="M392 487 H430" class="wire bad"/>
+
+      <!-- module pin/input markers on left edge -->
+      <circle cx="430" cy="97" r="5" class="wire ok" fill="#34d399" stroke="none"/>
+      <circle cx="430" cy="195" r="5" fill="#34d399"/>
+      <circle cx="430" cy="283" r="5" fill="#34d399"/>
+      <circle cx="430" cy="423" r="5" fill="#60a5fa"/>
+      <circle cx="430" cy="487" r="5" fill="#ff4d5e"/>
+
+      <!-- ===== black pump output connector ===== -->
+      <rect x="816" y="288" width="74" height="176" rx="12" class="box connector"/>
+      <text x="853" y="276" text-anchor="middle" class="lbl sm">BLACK 4-pin</text>
+      <text x="853" y="484" text-anchor="middle" class="lbl sm">pump output</text>
+      <text x="853" y="500" text-anchor="middle" class="lbl sm">(vehicle harness)</text>
+
+      <rect x="828" y="326" width="50" height="22" rx="5" class="pin"/><text x="853" y="342" text-anchor="middle" class="pin-no">pin 2</text>
+      <rect x="828" y="392" width="50" height="22" rx="5" class="pin"/><text x="853" y="408" text-anchor="middle" class="pin-no">pin 4</text>
+      <text x="853" y="366" text-anchor="middle" class="lbl sm faint">shield / pin 1</text>
+      <text x="853" y="430" text-anchor="middle" class="lbl sm faint">pin 3 unused</text>
+
+      <!-- module to black connector -->
+      <path d="M760 360 H816" class="wire pump"/>
+      <path d="M760 424 H816" class="wire pump"/>
+      <circle cx="760" cy="360" r="5" fill="#f5a623"/>
+      <circle cx="760" cy="424" r="5" fill="#f5a623"/>
+
+      <!-- black connector to pump -->
+      <path d="M890 337 H930 Q942 337 942 349 V372" class="wire pump" stroke="#8bd17c"/>
+      <path d="M890 403 H930 Q942 403 942 391 V384" class="wire pump" stroke="#c2c9d6"/>
+
+      <!-- labels on pump wires -->
+      <text x="782" y="352" class="lbl sm warn-t">green / black</text>
+      <text x="782" y="444" class="lbl sm warn-t">0.9 Ω total</text>
+      <text x="782" y="460" class="lbl sm">(0.7 Ω net after 0.2 Ω leads)</text>
+
+      <!-- pump motor -->
+      <circle cx="942" cy="410" r="38" class="box"/>
+      <text x="942" y="405" text-anchor="middle" class="lbl">M</text>
+      <text x="942" y="422" text-anchor="middle" class="lbl sm">LPFP</text>
+      <text x="942" y="472" text-anchor="middle" class="lbl sm">in-tank fuel pump</text>
+      <text x="942" y="490" text-anchor="middle" class="lbl sm">winding continuity OK</text>
+      <text x="942" y="512" text-anchor="middle" class="lbl sm">running/load not yet proven</text>
+
+      <!-- notes on right -->
+      <rect x="1006" y="120" width="140" height="180" rx="10" class="box"/>
+      <text x="1018" y="144" class="lbl sm">Not yet measured:</text>
+      <text x="1018" y="164" class="lbl sm">pump output voltage</text>
+      <text x="1018" y="182" class="lbl sm">during prime / crank</text>
+      <text x="1018" y="208" class="lbl sm">Expected: ~10–12 V</text>
+      <text x="1018" y="226" class="lbl sm">PWM average, or bulb</text>
+      <text x="1018" y="244" class="lbl sm">lighting on prime.</text>
+      <text x="1018" y="270" class="lbl sm">0 V with good inputs</text>
+      <text x="1018" y="288" class="lbl sm">= module not driving.</text>
+
+      <rect x="1000" y="330" width="150" height="142" rx="10" class="callout-ok"/>
+      <text x="1012" y="354" class="lbl sm ok-t">Pump circuit check</text>
+      <text x="1012" y="374" class="lbl sm">Black connector pins</text>
+      <text x="1012" y="392" class="lbl sm">1 &amp; 3: shield / unused</text>
+      <text x="1012" y="410" class="lbl sm">“not connected” = normal</text>
+      <text x="1012" y="434" class="lbl sm">Pins 2 &amp; 4: green/black</text>
+      <text x="1012" y="452" class="lbl sm">to pump motor</text>
+
+      <!-- connector warnings -->
+      <rect x="300" y="590" width="820" height="48" rx="9" class="box" fill="#101824"/>
+      <text x="316" y="612" class="lbl sm">Pin numbers shown are F30/F32 EKPS A98*1B (16-pin) and A98*2B (4-pin). Confirm against your VIN wiring diagram.</text>
+      <text x="316" y="629" class="lbl sm">Wire colours are the ones you measured on your car: blue/red &amp; red = PT-CAN pair; red/green = wake-up; green/black = pump motor.</text>
+    </svg>
+  </div>
+</section>
+
+<section class="panel">
+  <div class="panel-head">
+    <h2>2. Connector clarification <span class="n">white = main · black = pump output</span></h2>
+  </div>
+  <div class="split">
+    <div class="box-card">
+      <h3>White 16-pin connector — main EKP connector</h3>
+      <p class="note">Carries everything the module needs to power up and talk to the car. Your measurements here are the ones that matter for <code>CDA524</code>.</p>
+      <table>
+        <thead>
+          <tr><th>Pin</th><th>Wire / circuit</th><th>Measured</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="mono">1</td>
+            <td>B+ terminal 30B from fuse <b>165 (20 A)</b> — thick wire</td>
+            <td class="mono">12.1 V <span class="note">(thickest wires)</span></td>
+            <td class="ok">OK / supply present</td>
+          </tr>
+          <tr>
+            <td class="mono">2</td>
+            <td>Ground — thick wire</td>
+            <td class="mono">—</td>
+            <td class="note">Verify &lt;1 Ω to chassis / &lt;0.1 V drop</td>
+          </tr>
+          <tr>
+            <td class="mono">13</td>
+            <td>Wake-up terminal 15 — red/green</td>
+            <td class="mono">11.1 V</td>
+            <td class="ok">OK</td>
+          </tr>
+          <tr>
+            <td class="mono">9</td>
+            <td>PT-CAN leg — blue/red</td>
+            <td class="mono">2.6 V to ground</td>
+            <td class="ok">OK</td>
+          </tr>
+          <tr class="suspect">
+            <td class="mono">16</td>
+            <td>PT-CAN leg — <b>red</b></td>
+            <td class="mono">18 MΩ to ground / ~0 V</td>
+            <td class="bad">OPEN — suspect</td>
+          </tr>
+          <tr>
+            <td class="mono">3–8, 10–12, 14–15</td>
+            <td>Unused on this F30/F32 pinout</td>
+            <td class="mono">—</td>
+            <td class="note">Not used</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="note">Note: wire colour <i>red/green</i> vs <i>green/red</i> just depends on which colour is the main insulation and which is the stripe. Use the wire you actually measured at 11.1 V on pin 13.</p>
+    </div>
+
+    <div class="box-card ok">
+      <h3>Black 4-pin connector — pump output</h3>
+      <p class="note">This is the high-current output from the EKP to the in-tank low-pressure fuel pump (LPFP). It is normal for only two pins to be wired.</p>
+      <table>
+        <thead>
+          <tr><th>Pin</th><th>Circuit</th><th>Measured</th><th>Meaning</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="mono">2 &amp; 4</td>
+            <td>Pump motor output — green / black</td>
+            <td class="mono">0.9 Ω total<br><span class="note">−0.2 Ω leads = ~0.7 Ω</span></td>
+            <td class="ok">Winding/harness continuity plausible</td>
+          </tr>
+          <tr>
+            <td class="mono">1</td>
+            <td>Shield</td>
+            <td class="mono">not connected</td>
+            <td class="note">Normal</td>
+          </tr>
+          <tr>
+            <td class="mono">3</td>
+            <td>Unused</td>
+            <td class="mono">not connected</td>
+            <td class="note">Normal</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="note"><b>What 0.7 Ω does and does not prove:</b> it proves the pump motor and wiring are not open-circuit and there is no dead short. It does <b>not</b> prove the pump spins, builds pressure, or that the filter is not clogged. Still, a pump/filter fault cannot cause <code>CDA524</code>.</p>
+      <p class="note">Pump output voltage has <b>not</b> been measured yet. After repairing the CAN wire, back-probe green/black at the black connector during key-on prime/cranking: expect roughly <b>10–12 V</b> PWM average (a 12 V bulb should pulse/light).</p>
+    </div>
+  </div>
+</section>
+
+<section class="panel">
+  <div class="panel-head">
+    <h2>3. How to check the suspect red PT-CAN wire <span class="n">key off for ohms · key on for volts</span></h2>
+  </div>
+  <ol class="steps">
+    <li><b>Zero the meter:</b> short the probes. Your leads read <code>0.2 Ω</code>; subtract this from any low-ohm reading. For continuity, near <code>0 Ω</code> is good; <code>OL</code>/megohms is an open circuit.</li>
+    <li><b>Visual check first:</b> unplug the white 16-pin connector (battery negative off before unplugging, reconnect for live tests). Look at the <b>red wire terminal on pin 16</b>: pushed back, bent, corroded, broken crimp, or green/white corrosion. Compare depth/height with the blue/red pin next to it.</li>
+    <li><b>Continuity to the OBD port:</b> key off, white connector unplugged, meter in ohms. Measure from the EKP connector's blue/red pin and red pin to <b>OBD pins 6 and 14</b>. One EKP wire should connect to one OBD pin with near-0 Ω; the other should connect to the other. The red wire is the suspect — if it reads <code>OL</code>/megohms to both, the branch is broken upstream.</li>
+    <li><b>Check the pair:</b> key off, connector unplugged: healthy PT-CAN pair reads about <b>60 Ω</b> between the two CAN pins (and at OBD pins 6–14). With the red leg open at the EKP connector, the reading from that connector will likely be open/high instead of ~60 Ω.</li>
+    <li><b>Wiggle test:</b> keep the meter on continuity from the red pin toward OBD. Flex the harness gently and tap/wiggle the <b>rear fuse carrier and the splices under it</b>. A reading that jumps between ~0 Ω and open localizes an intermittent break. (Do not wiggle fuses with the engine running or engine cranking.)</li>
+    <li><b>Confirm the rest while there:</b> ignition on, black probe on chassis/battery negative:
+      <ul class="tight">
+        <li>pin 1 B+: ~battery voltage; load-test with a 12 V bulb while wiggling fusebox (fuse 165) — a 12.1 V meter reading can still collapse under load.</li>
+        <li>pin 2 ground: ~0 V and &lt;1 Ω to battery negative/chassis.</li>
+        <li>pin 13 wake-up: ~battery voltage key on, 0 V key off.</li>
+        <li>blue/red and red CAN pins: <b>both</b> should be ~2.4–2.6 V to ground key on after repair.</li>
+      </ul>
+    </li>
+  </ol>
+</section>
+
+<section class="panel">
+  <div class="panel-head">
+    <h2>4. Repairing the open red PT-CAN wire <span class="n">fix the conductor, not just the code</span></h2>
+  </div>
+  <div class="split">
+    <div class="box-card bad">
+      <h3>Where to look, in order</h3>
+      <ul class="tight">
+        <li><b>Terminal at the white 16-pin plug:</b> broken crimp, pushed-back pin, corroded socket. Repair with the correct terminal/crimp or a proper repair wire; do not just push it back and tape it.</li>
+        <li><b>Harness just behind the connector:</b> flexed/broken copper at the crimp, chafed insulation at the seat/fuse-carrier edge.</li>
+        <li><b>Splices and connectors under the rear fuse carrier:</b> the history includes split/joined wiring below the carrier and the engine dying when the box was wiggled — prime suspect for an intermittent/open red CAN wire. Inspect the factory splice/branch for the PT-CAN pair and any aftermarket butt connectors/tape.</li>
+        <li><b>Trunk/harness routing:</b> look for pinch points, seat-frame rubbing, or crushed loom. Wiggle results tell you which section to open.</li>
+      </ul>
+      <h3>How to repair</h3>
+      <ul class="tight">
+        <li>Disconnect battery negative before cutting/soldering.</li>
+        <li>Cut back to clean copper, solder a matching-section repair wire, and seal with <b>adhesive-lined heat-shrink</b>. Keep the CAN pair twisted together with similar twist spacing; do not leave a long untwisted stub.</li>
+        <li>Use proper crimp terminals for the connector if replacing a pin. Avoid Scotch-locks and twist-and-tape joints in a CAN bus.</li>
+        <li>Re-wrap/securing the loom away from sharp metal and moving seat parts.</li>
+      </ul>
+    </div>
+    <div class="box-card ok">
+      <h3>After the repair — verification</h3>
+      <ol class="steps" style="padding-left:18px">
+        <li><b>Ohms, key off, white connector unplugged:</b> red pin to OBD pin 6/14 should now be near-0 Ω; blue/red to the other OBD pin near-0 Ω; across the pair ≈ <b>60 Ω</b>.</li>
+        <li><b>Volts, key on, connector unplugged:</b> both blue/red and red should read <b>~2.4–2.6 V</b> to ground. Wiggle the harness/fusebox: neither should drop out.</li>
+        <li><b>Reinstall the original EKP</b> (keep/return the aftermarket one; it was not the fault). Reconnect white and black connectors until they latch/click.</li>
+        <li><b>Scan before clearing</b> (save the current DTC capture), then clear codes and rescan: <b>EKP <code>0x17</code> should respond</b> and DME <code>CDA524</code> should clear or go historical.</li>
+        <li><b>Check pump output while cranking/prime:</b> back-probe the black connector green/black; expect ~10–12 V PWM average / test light active. Clamp pump current when running: roughly <b>6–12 A</b>.</li>
+        <li><b>If it still cranks but doesn't start after EKP communication is restored:</b> test low-side fuel pressure and direct-test the pump with a fused 12 V supply. Only then replace the pump/filter assembly.</li>
+      </ol>
+      <div class="warn-box">
+        <b>Do not:</b> keep swapping EKPs, buy a pump/filter before fixing this CAN wire, or clear codes before saving the scan. Fuel vapours are present near the tank/right rear seat — no sparks or smoking.
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="panel">
+  <div class="panel-head">
+    <h2>5. What is likely / what is not</h2>
+  </div>
+  <table>
+    <thead><tr><th>Item</th><th>Verdict</th><th>Evidence / next step</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><b>Red PT-CAN wire / branch</b></td>
+        <td class="bad">Primary fault — open</td>
+        <td>18 MΩ to ground while blue/red has normal 2.6 V; open one leg prevents EKP status <code>0x335</code>, causing <code>CDA524</code>. Locate break and repair.</td>
+      </tr>
+      <tr>
+        <td>Original EKP module</td>
+        <td class="ok">Probably not the root cause</td>
+        <td>Supply, ground, wake-up and one CAN leg are present; the bus side is broken. Keep original; reinstall after wire repair.</td>
+      </tr>
+      <tr>
+        <td>Aftermarket / wrong-number EKPs</td>
+        <td class="warn">Not the fix</td>
+        <td>Three modules gave same <code>CDA524</code>; one was wrong part number. Return if possible; do not buy more modules.</td>
+      </tr>
+      <tr>
+        <td>Fuel pump winding</td>
+        <td class="ok">Continuity OK</td>
+        <td>0.9 Ω total across green/black − 0.2 Ω leads = ~0.7 Ω. Not open; still verify it runs and current/pressure after CAN repair.</td>
+      </tr>
+      <tr>
+        <td>Fuel filter / clogged pump</td>
+        <td class="warn">Not supported by this fault</td>
+        <td>A clogged filter/pump does not stop CAN communication. Check fuel pressure/flow only if crank-no-start persists after <code>CDA524</code> is fixed.</td>
+      </tr>
+      <tr>
+        <td>Battery / charging</td>
+        <td class="warn">Verify</td>
+        <td>12.1 V ignition-on at supply is usable; battery rest should be ~12.4–12.6 V. Charge before long scan/crank sessions.</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<p class="footer">
+  Generated 2026-12-18 for the 2014 BMW 428i (F32 N20). Measurements were taken by the owner at the white 16-pin
+  main connector and black 4-pin pump-output connector; pin numbers follow F30/F32 EKPS A98*1B / A98*2B service data.
+  Always confirm pin numbers and wire colours against the VIN wiring diagram before cutting or probing.
+  Companion docs: <code>bmw-428i-worklog.md</code>, <code>bmw-428i-diagnosis-notes.md</code>, <code>docs/EKPM3-test.md</code>.
+</p>
+
+</div>
+</body>
+</html>

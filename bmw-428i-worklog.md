@@ -202,6 +202,11 @@ The 9.3 V running reading is abnormal and is the next thing to split: battery/ch
 | 2026-12-09 | Compared EKP labels | Original `1614 7371832 01`; new `1614 7276073 01` — different variant/software; likely wrong part | `pictures/ekpm3-module-compare.jpg` |
 | 2026-12-09 | Seller listing checked | “Fits 428i” but OEM list is `16147276073`, `16147268462`, etc.; does **not** include `16147411596`/`16147371832` | this file |
 | 2026-12-10 | Second EKP photo checked | `1614 7411596 01` → **16147411596** — correct F32 N20 part; coding may still be needed | this file |
+| 2026-12-14 | Correct EKP 16147411596 arrived | Pre-install checks pending: harness splices, EKP power/ground/PT-CAN; carrier good; coding status unknown | this file |
+| 2026-12-15 | Inspected second replacement EKP label vs box | **Wrong unit again:** module label reads `EKPM3 1614 7276073 01` (same as first replacement, SWFL `000.128.008`, HWEL `000.001.001`). Box label says `replaces 16147411595` — wrong suffix (`595`, not `596`). Do not install; return/exchange and require photo of actual label `1614 7411596 01` | this file |
+| 2026-12-15 17:26 | Installed aftermarket EKPM3 and scanned | Still crank-no-start; same 5 codes; DME `CDA524` persists (EKP still not reporting to DME). 15 systems normal, 4 with faults | `scan/second-wrong-module.pdf` |
+| 2026-12-16 18:35 | Installed aftermarket EKPM3 (third module) and scanned | Still crank-no-start; unchanged 5 codes; DME `CDA524` current. EKP still not reporting to DME — fault not resolved by module swap | `scan/with-new-after-market-module.pdf` |
+| 2026-12-18 | Measured EKP connectors with ignition on | **White 16-pin main connector:** thick supply **12.1 V**; **blue/red 2.6 V** (one PT-CAN leg normal); **red 18 MΩ** (floating/open — PT-CAN leg open circuit); **red/green 11.1 V** (wake-up normal). **Black pump-output connector:** **0.9 Ω green–black** (pump winding/harness continuity; other pins shield/unused). Fault isolated to open red PT-CAN wire/branch, not EKP or open pump | this file |
 | 2026-12-09 | Bench-tested current fuse carrier | Box looks good; harness below has split/joined connections — suspect splices/connectors, not the box | this file |
 
 ---
@@ -226,6 +231,7 @@ The 9.3 V running reading is abnormal and is the next thing to split: battery/ch
 | `docs/fusebox-bench-check.md` | Bench-check procedure for the rear fuse carrier |
 | `docs/EKPM3-test.md` | EKPM3 power/output/pump test checklist |
 | `docs/EKP-repair-options.md` | Repair options for the original EKP/EKPM3 |
+| `docs/ekp-wiring-check.html` | Visual schematic of white 16-pin main / black 4-pin pump connectors, open red PT-CAN fault, test and repair steps |
 | `pictures/` | Passenger-seat module/connector photos |
 | `captures/` | JSON captures from the car (created on first run) |
 
